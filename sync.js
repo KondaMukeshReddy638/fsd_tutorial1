@@ -1,0 +1,14 @@
+const fs = require("fs");
+const fileName = "example.txt";
+fs.writeFileSync(fileName, "Hello Node.js!\n");
+console.log("1. File writing");
+let data = fs.readFileSync(fileName, "utf8");
+console.log("2. File Content:");
+console.log(data);
+fs.appendFileSync(fileName, "This is appended text.\n");
+console.log("3. Data append");
+data = fs.readFileSync(fileName, "utf8");
+console.log("4. Updated file content:");
+console.log(data);
+fs.unlinkSync(fileName);
+console.log("5. File Deleted");
